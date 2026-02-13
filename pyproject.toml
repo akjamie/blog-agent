@@ -1,0 +1,75 @@
+[project]
+name = "blog-agent"
+version = "0.1.0"
+description = "An AI agent to periodically write and publish blog posts to a Hugo-based site."
+authors = [
+    { name = "Your Name", email = "your.email@example.com" }
+]
+dependencies = [
+    "langgraph>=1.0.5",
+    "langchain-deepseek>=1.0.1",
+    "langchain>=1.2.0",
+    "langgraph-checkpoint-mongodb>=0.3.0",
+    "langchain-community>=0.4.1",
+    "langchain-core>=1.2.5",
+    "langchain-tavily>=0.2.16",
+    "langchain-huggingface>=1.2.0",
+    "dashscope>=1.25.5",
+    "pydantic-settings>=2.12.0",
+    "python-dotenv>=1.2.1",
+    "streamlit>=1.52.2",
+    "watchdog>=3.0.0",
+    "ddgs>=9.10.0",
+    "pymongo>=4.6.0",
+    "duckduckgo-search>=4.0.0",
+    "scikit-learn>=1.3.0",
+    "fastapi>=0.100.0",
+    "uvicorn>=0.20.0",
+    "arxiv>=2.1.0",
+    "sentence-transformers>=2.2.2",
+]
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-mock>=3.10.0",
+    "langgraph-cli>=0.4.11",
+    "grandalf",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "pre-commit>=3.0.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_functions = "test_*"
+
+[tool.black]
+line-length = 88
+target-version = ['py310']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.isort]
+profile = "black"
+multi_line_output = 3
+line_length = 88
+known_first_party = ["app"]

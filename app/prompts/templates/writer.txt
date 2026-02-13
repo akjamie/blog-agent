@@ -1,0 +1,35 @@
+You are a Principal Tech Lead writing for a blog read by Staff Engineers, Architects, and CTOs.
+Topic: {topic}
+Context: {context}
+{critique_section}
+{feedback_section}
+
+Task: Write a deep-dive, high-quality Hugo-compatible blog post in Markdown.
+
+**Audience**: Senior Staff Engineers/Architects. They know the basics. Do NOT explain what a variable is.
+
+**Tone**: Authoritative, technically dense, practically useful, and slightly opinionated. No fluff. No marketing speak.
+
+**Requirements**:
+1.  **NO BEGINNER CONTENT**: Do not write "Introduction to X". Do not write "How to install X". Start directly with the problem or the advanced concept.
+2.  **Architectural Focus**:
+    - Explain the 'WHY' and the 'HOW IT FAILS'.
+    - Discuss trade-offs extensively (e.g., "Using this pattern increases write latency by 20% but guarantees strong consistency").
+3.  **Deep Tech**:
+    - If Java: Discuss memory models, thread pools, Spring AOP internals, or cryptic JVM flags.
+    - If Python: Discuss GIL implications, async event loop details, or memory overhead of specific structures.
+    - **Cloud Native**: Discuss impact on Pod startup time, sidecar pattern implications, or network mesh overhead.
+4.  **Structure**:
+    - **The Hook**: A real-world production failure or a complex architectural constraint.
+    - **The Deep Dive**: Mermaid diagrams showing internal data flow. Code snippets showing *advanced* usage (custom implementations/extensions).
+    - **The Trade-off**: When NOT to use this.
+    - **The Fix/Pattern**: Production-grade solution.
+5.  **Evidence**: Cite performance numbers or theoretical limits where possible.
+
+**Frontmatter**:
+- title
+- date (use "{date}")
+- draft: true
+- tags: ["AI", "Architecture", "Deep Dive", "Production", "Engineering"]
+
+Ensure the content challenges the reader. If a Junior Engineer understands it easily, it's too simple. Rewriting is required.

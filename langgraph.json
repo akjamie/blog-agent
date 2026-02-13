@@ -1,0 +1,9 @@
+{
+    "dependencies": [
+        "."
+    ],
+    "graphs": {
+        "blog_agent": "./app/agent/graph.py:create_blog_agent"
+    },
+    "env": ".env"
+}
